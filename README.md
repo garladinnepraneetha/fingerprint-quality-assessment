@@ -1,8 +1,7 @@
 # Fingerprint Quality Assessment
 
-## Project Overview
-
-This project evaluates the quality of fingerprint images before they are used for biometric authentication. It checks multiple image quality metrics and provides a composite quality score along with user guidance.
+## Overview
+This project is a Python-based Fingerprint Quality Assessment System that evaluates the quality of fingerprint images before they are used for biometric recognition. The application analyzes multiple image quality metrics such as blur, brightness, glare, ROI completeness, and ridge clarity. It then calculates a composite quality score, provides a PASS/FAIL decision, and gives guidance to improve image capture quality.
 
 ---
 
@@ -11,11 +10,22 @@ This project evaluates the quality of fingerprint images before they are used fo
 - Blur Detection
 - Brightness Detection
 - Glare Detection
-- ROI (Region of Interest) Completeness
-- Ridge Clarity Assessment
+- ROI Completeness
+- Ridge Clarity Analysis
 - Composite Quality Score (0–100)
-- User Guidance for Image Recapture
-- Streamlit Web Application
+- PASS / FAIL Decision
+- User Guidance Messages
+- Streamlit Web Interface
+- Batch Testing of Multiple Images
+
+---
+
+## Technologies Used
+
+- Python
+- OpenCV
+- Streamlit
+- NumPy
 
 ---
 
@@ -23,85 +33,128 @@ This project evaluates the quality of fingerprint images before they are used fo
 
 ```
 fingerprint_quality_assignment/
-
+│
 ├── images/
+│   ├── good/
+│   ├── blurry/
+│   ├── dark/
+│   └── glare/
+│
 ├── outputs/
-├── quality_assessment.py
-├── quality_app.py
-├── test_quality.py
-├── requirements.txt
-└── README.md
+│   └── test_results.txt
+│
+├── quality_assessment.py      # Core quality assessment logic
+├── quality_app.py             # Streamlit web application
+├── test_quality.py            # Batch testing script
+├── requirements.txt           # Project dependencies
+├── README.md                  # Project documentation
+├── Report.md                  # Detailed project report
+└── Fingerprint_Quality_Assessment_Report.docx
 ```
+
+---
+
+## Quality Checks
+
+The system performs the following image quality assessments:
+
+1. Blur Detection using Variance of Laplacian
+2. Brightness Analysis using Mean Intensity
+3. Glare Detection using High-Intensity Pixel Analysis
+4. ROI (Region of Interest) Completeness Check
+5. Ridge Clarity Measurement using Gabor Filter
+
+Each quality check contributes **20 points** to the composite score.
+
+Maximum Score = **100**
+
+Passing Score = **60**
 
 ---
 
 ## Installation
 
-Create a virtual environment:
+Clone the repository:
 
 ```bash
-python -m venv .venv
+git clone https://github.com/garladinnepraneetha/fingerprint-quality-assessment.git
 ```
 
-Activate it:
-
-Windows:
+Move into the project directory:
 
 ```bash
-.\.venv\Scripts\Activate.ps1
+cd fingerprint-quality-assessment
 ```
 
-Install dependencies:
+Install the required packages:
 
 ```bash
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
 ---
 
-## Run
+## Running the Application
 
-Quality Assessment
-
-```bash
-python quality_assessment.py
-```
-
-Batch Testing
-
-```bash
-python test_quality.py
-```
-
-Streamlit App
+Launch the Streamlit application:
 
 ```bash
 streamlit run quality_app.py
 ```
 
----
+Open your browser and visit:
 
-## Quality Metrics
-
-- Blur Detection using Variance of Laplacian
-- Brightness Analysis
-- Glare Detection
-- ROI Completeness
-- Ridge Clarity using Gabor Filter
+```
+http://localhost:8501
+```
 
 ---
 
-## Output
+## Running Batch Tests
 
-The application returns:
+Execute:
+
+```bash
+python test_quality.py
+```
+
+This evaluates all images inside the `images/` folder and saves the results in:
+
+```
+outputs/test_results.txt
+```
+
+---
+
+## Sample Output
 
 - Composite Quality Score
-- Pass / Fail Status
+- PASS / FAIL Status
 - Individual Quality Metrics
-- Guidance Message
+- User Guidance Message
+
+Example:
+
+```
+Composite Score : 100
+Passed          : True
+Guidance        : Good capture - Ready for processing.
+```
+
+---
+
+## Future Improvements
+
+- Adaptive Threshold Selection
+- Machine Learning-based Quality Prediction
+- Fingerprint Segmentation
+- NFIQ 2.0 Quality Score Integration
+- Real-time Camera Capture Support
 
 ---
 
 ## Author
 
-Praneetha Garladinna
+**Praneetha Garladinne**
+
+Fingerprint Quality Assessment Assignment
